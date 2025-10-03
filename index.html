@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc Nghiệm: Ngôi Mặt - Ngôi Trán - Ngôi Ngang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+            scroll-behavior: smooth;
+        }
+        .quiz-container {
+            transition: opacity 0.5s ease-in-out;
+        }
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: rgba(0, 122, 130, 0.1);
+            pointer-events: none;
+            z-index: 1000;
+            transform: rotate(-15deg);
+        }
+        .quiz-option {
+            transition: all 0.2s ease-in-out;
+            border: 2px solid transparent;
+        }
+        .quiz-option:hover {
+            border-color: #2dd4bf; /* Teal-400 */
+        }
+        .quiz-option input[type="radio"]:checked + label {
+            background-color: #ccfbf1; /* Teal-100 */
+            border-color: #2dd4bf; /* Teal-400 */
+            color: #0d9488; /* Teal-600 */
+        }
+        .correct-answer {
+            background-color: #dcfce7 !important; /* Green-100 */
+            border-color: #4ade80 !important; /* Green-400 */
+        }
+        .incorrect-answer {
+            background-color: #fee2e2 !important; /* Red-100 */
+            border-color: #f87171 !important; /* Red-400 */
+        }
+        .explanation {
+            border-left: 4px solid #5eead4; /* Teal-300 */
+            background-color: #f0fdfa; /* Teal-50 */
+        }
+    </style>
+</head>
+<body class="antialiased text-slate-800">
+    <!-- Watermark -->
+    <div class="watermark">TEAMDRCAT</div>
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-teal-600 flex items-center justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-teal-500"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                ÔN TẬP CÙNG TEAMDRCAT
+            </h1>
+            <p class="text-slate-600 mt-2">Bài trắc nghiệm: NGÔI MẶT - NGÔI TRÁN - NGÔI NGANG</p>
+        </header>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="space-y-6">
+            <!-- Questions will be injected here by JavaScript -->
+        </div>
+
+        <!-- Result Display -->
+        <div id="result-container" class="hidden text-center bg-white p-8 rounded-2xl shadow-lg">
+             <h2 id="score-text" class="text-3xl font-bold text-teal-700 mb-4"></h2>
+             <p class="text-slate-600 mb-8">Hãy xem lại chi tiết câu trả lời của bạn bên dưới.</p>
+             <button id="redo-button" class="mt-4 px-8 py-3 bg-teal-600 text-white font-semibold rounded-lg shadow-md hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-opacity-75 transition-transform transform hover:scale-105">
+                Làm lại
+            </button>
+        </div>
+        
+        <!-- Submission Button -->
+        <div id="submission-area" class="text-center mt-8">
+            <button id="submit-button" class="px-10 py-4 bg-blue-600 text-white font-bold rounded-xl shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-75 transition-transform transform hover:scale-105">
+                Nộp bài
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12">
+            <p class="text-sm text-slate-500 font-bold">DỮ LIỆU ĐƯỢC BIÊN SOẠN VÀ TỔNG HỢP BỞI TEAMDRCAT</p>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                question: "Tất cả những câu sau đây về ngôi mặt đều đúng, NGOẠI TRỪ :",
+                options: ["Là một loại ngôi dọc, đầu ở dưới và ngửa tối đa.", "Có thể là nguyên phát hay thứ phát do ngôi chỏm cúi không tốt.", "Bướu cổ thai nhi có thể là nguyên nhân dẫn đến ngôi mặt.", "Hiếm gặp hơn ngôi mông."],
+                answer: "Hiếm gặp hơn ngôi mông.",
+                explanation: "Ngôi mặt không hiếm gặp hơn ngôi mông. Tần suất của ngôi mặt là khoảng 1/500 cuộc đẻ, trong khi ngôi mông là 3-4%."
+            },
+            {
+                question: "Hãy chọn câu đúng về đường kính lọt của ngôi mặt cằm sau:",
+                options: ["Thượng chẩm – cằm.", "Hạ chẩm – cằm.", "Hạ cằm  - thóp trước.", "Ức – chẩm.", "Ức – thóp trước."],
+                answer: "Ức – thóp trước.",
+                explanation: "Đường kính lọt của ngôi mặt cằm sau là Ức – thóp trước, khoảng 12cm, là đường kính lớn không thể lọt qua eo trên."
+            },
+            {
+                question: "Chuyển dạ thai đủ tháng, ngôi mặt cằm sau, ối đã vỡ, hãy chọn hướng xử trí đúng nhất:",
+                options: ["Mổ lấy thai.", "Dùng ngón tay cho vào miệng thai nhi, xoay từ cằm sau ra cằm trước.", "Dùng forceps xoay từ cằm sau ra cằm trước.", "Theo dõi thêm một thời gian, nếu thai không xuống thêm sẽ mổ.", "Cho thuốc tăng co giúp ngôi thai bình chỉnh thêm."],
+                answer: "Mổ lấy thai.",
+                explanation: "Ngôi mặt kiểu cằm sau không thể đẻ đường âm đạo được nếu thai đủ tháng vì đầu không thể ngửa thêm để sổ, do đó chỉ định mổ lấy thai là tuyệt đối."
+            },
+            {
+                question: "Tất cả các câu sau đây về ngôi trán đều đúng, NGOẠI TRỪ :",
+                options: ["Là ngôi đầu ngửa tốt.", "Là ngôi hiếm gặp nhất trong các ngôi.", "Là ngôi chỉ chẩn đoán được trong chuyển dạ.", "Là ngôi không thể sinh đường âm đạo được nếu thai đủ tháng.", "Là trung gian giữa ngôi chỏm và ngôi mặt."],
+                answer: "Là ngôi đầu ngửa tốt.",
+                explanation: "Ngôi trán là ngôi đầu ở tư thế trung gian, không cúi tốt và cũng không ngửa tốt. Ngôi mặt mới là ngôi đầu ngửa tốt (ngửa tối đa)."
+            },
+            {
+                question: "Nguyên nhân thường gặp nhất của ngôi ngang là, chọn câu đúng:",
+                options: ["Đẻ nhiều.", "Khung chậu hẹp.", "Tử cung dị dạng.", "Thai non tháng.", "Tử cung có vết mổ cũ."],
+                answer: "Đẻ nhiều.",
+                explanation: "Nguyên nhân thường gặp nhất của ngôi ngang là do thành bụng và cơ tử cung nhão ở người đẻ nhiều lần, làm cho thai nhi không giữ được trục dọc."
+            },
+            {
+                question: "Chọn câu đúng cho chỉ định nội xoay ngôi ngang trong những trường hợp sau đây?",
+                options: ["Con so.", "Con rạ, ối vỡ.", "Không có bất xứng đầu chậu.", "Thai thứ hai trong song thai."],
+                answer: "Thai thứ hai trong song thai.",
+                explanation: "Nội xoay thai và kéo thai là thủ thuật chỉ được chỉ định cho thai thứ hai trong cuộc đẻ song thai ngôi ngang, khi thai thứ nhất đã sổ."
+            },
+            {
+                question: "Câu nào sau đây không đúng khi nói về ngôi ngang:",
+                options: ["Mốc của ngôi là mỏm vai", "Dễ sa dây rau khi vỡ ối", "Ngôi thai nằm dọc theo trục tử cung", "Là ngôi có thể đẻ được qua đường âm đạo"],
+                answer: "Ngôi thai nằm dọc theo trục tử cung",
+                explanation: "Định nghĩa của ngôi ngang là ngôi có trục của thai nhi nằm ngang so với trục dọc của tử cung."
+            },
+            {
+                question: "Chẩn đoán ngôi ngang dựa vào triệu chứng sau, ngoại trừ:",
+                options: ["Tử cung bè ngang.", "Khám trong sờ thấy bàn chân.", "Tiểu khung rỗng.", "Đầu ở 1 bên hố chậu.", "Chụp phim ổ bụng: thai nằm ngang."],
+                answer: "Khám trong sờ thấy bàn chân.",
+                explanation: "Khi khám trong, nếu sờ thấy bàn chân thì đó là ngôi ngược kiểu chân, không phải ngôi ngang. Trong ngôi ngang, có thể sờ thấy vai, tay hoặc lồng ngực."
+            },
+            {
+                question: "Chọn một câu đúng nhất khi nói về ngôi mặt trong các câu sau:",
+                options: ["Là ngôi chỉ xảy ra khi chuyển dạ", "Là ngôi có từ trước chuyển dạ", "Là ngôi đầu ngửa", "Là ngôi đầu ngửa tối đa", "Là ngôi phải mổ lấy thai"],
+                answer: "Là ngôi đầu ngửa tối đa",
+                explanation: "Ngôi mặt được định nghĩa là ngôi đầu ngửa tối đa, mặt thai nhi trình diện trước eo trên."
+            },
+            {
+                question: "Chọn câu đúng về ngôi mặt:",
+                options: ["Đầu cúi tốt.", "Đầu ngửa tốt.", "Đầu không cúi, không ngửa.", "Đầu hơi cúi.", "Đầu hơi ngửa."],
+                answer: "Đầu ngửa tốt.",
+                explanation: "Ngôi mặt là ngôi đầu ngửa tốt (ngửa tối đa), khác với ngôi trán là tư thế trung gian và ngôi chỏm là đầu cúi tốt."
+            },
+            {
+                question: "Tất cả các nguyên nhân sau đây có thể gây ra ngôi ngang, NGOẠI TRỪ:",
+                options: ["Tử cung dị dạng", "Tử cung của người đẻ nhiều lần", "Rau tiền đạo", "Thai già tháng"],
+                answer: "Thai già tháng",
+                explanation: "Thai già tháng không phải là nguyên nhân gây ngôi ngang. Các nguyên nhân thường gặp là sản phụ đẻ nhiều lần, tử cung dị dạng, rau tiền đạo, khung chậu hẹp."
+            },
+            {
+                question: "Khi chuyển dạ, khám ngôi mặt có thể thấy các triệu chứng sau, NGOẠI TRỪ:",
+                options: ["Có dấu hiệu vành móng ngựa", "Dấu hiệu nhát rìu", "Bướu trán cao hơn bướu chẩm", "Tử cung bè ngang"],
+                answer: "Tử cung bè ngang",
+                explanation: "Tử cung bè ngang là dấu hiệu đặc trưng của ngôi ngang, không phải ngôi mặt. Dấu hiệu nhát rìu là một dấu hiệu kinh điển khi khám ngoài trong ngôi mặt."
+            },
+            {
+                question: "Nguyên nhân nào sau đây KHÔNG phải là nguyên nhân dẫn đến ngôi mặt?",
+                options: ["Con rạ đẻ nhiều lần", "Thai to", "Bướu cổ thai nhi", "Khung chậu giới hạn"],
+                answer: "Khung chậu giới hạn",
+                explanation: "Khung chậu hẹp hoặc giới hạn thường cản trở đầu cúi, là một trong những nguyên nhân gây ra ngôi mặt, chứ không phải là câu trả lời loại trừ."
+            },
+            {
+                question: "Tất cả các yếu tố sau đây đều là nguyên nhân dẫn đến ngôi ngang, NGOẠI TRỪ:",
+                options: ["Con rạ đẻ nhiều lần", "Tử cung dị dạng", "Khung chậu hẹp", "Con so"],
+                answer: "Con so",
+                explanation: "Con so (đẻ con đầu lòng) không phải là yếu tố nguy cơ của ngôi ngang. Ngược lại, con rạ đẻ nhiều lần mới là yếu tố nguy cơ do cơ tử cung và thành bụng nhão."
+            },
+            {
+                question: "Chuyển dạ thai đủ tháng, ngôi trán, ối còn, cổ tử cung mở 3 - 4 cm, chọn hướng xử trí thích hợp:",
+                options: ["Mổ lấy thai.", "Bấm ối.", "Bấm ối, theo dõi trong một thời gian ngắn, nếu ngôi thai không xuống được thì mổ lấy thai.", "Không bấm ối, theo dõi thêm xem đầu có cúi thêm hoặc ngửa thêm không.", "Bấm ối, cho tay vào miệng thai nhi giúp đầu ngửa thành ngôi mặt."],
+                answer: "Mổ lấy thai.",
+                explanation: "Ngôi trán ở thai đủ tháng có đường kính lọt quá lớn (Thượng chẩm - cằm 13.5cm) nên không thể đẻ đường âm đạo. Do đó, chỉ định mổ lấy thai là cần thiết."
+            },
+            {
+                question: "Các câu sau đây về diễn biến chuyển dạ trong ngôi ngang đều đúng, ngoại trừ:",
+                options: ["Thai non hoặc đã chết lâu có thể đẻ đường âm đạo được.", "Ối vỡ sớm, sa tay.", "Cổ tử cung không bao giờ mở hết được.", "Khi ối vỡ nguy cơ sa dây rốn cao.", "Để diễn biến tự nhiên sẽ vỡ tử cung."],
+                answer: "Cổ tử cung không bao giờ mở hết được.",
+                explanation: "Trong chuyển dạ ngôi ngang, cổ tử cung vẫn có thể mở hết nhưng ngôi không thể lọt và sổ, dẫn đến các biến chứng nguy hiểm như vỡ tử cung nếu không được can thiệp kịp thời."
+            },
+            {
+                question: "Ngôi ngang trong ba tháng giữa của thai kỳ, hướng xử trí thích hợp nhất là:",
+                options: ["Không xử trí gì đặc biệt, chỉ theo dõi tiếp thai kỳ.", "Nội xoay thai.", "Ngoại xoay thai.", "Chụp x-quang khung chậu."],
+                answer: "Không xử trí gì đặc biệt, chỉ theo dõi tiếp thai kỳ.",
+                explanation: "Trong giai đoạn sớm của thai kỳ, ngôi thai chưa ổn định. Ngôi ngang ở giai đoạn này là bình thường và có thể tự xoay thành ngôi dọc khi thai lớn hơn. Chỉ can thiệp khi gần đến ngày dự sinh."
+            },
+            {
+                question: "Các biến cố sau đây đều có thể xảy ra trong ngôi ngang, ngoại trừ:",
+                options: ["Sa tay.", "Thai suy.", "Chuyển dạ kéo dài.", "Nhau bong non."],
+                answer: "Nhau bong non.",
+                explanation: "Nhau bong non không phải là biến chứng trực tiếp và thường gặp của ngôi ngang. Các biến chứng chính bao gồm chuyển dạ đình trệ, vỡ ối sớm, sa dây rốn, sa tay, suy thai và vỡ tử cung."
+            },
+            {
+                question: "Chọn một câu sai khi nói về ngôi mặt trong các câu sau:",
+                options: ["Là ngôi mà mặt trình diện trước eo trên", "Khám ngoài có dấu hiệu nhát rìu", "Mốc của ngôi là cằm", "Tiên lượng cuộc đẻ khó hơn so với ngôi chỏm.", "Kiểu cằm sau có thể đẻ được đường âm đạo"],
+                answer: "Kiểu cằm sau có thể đẻ được đường âm đạo",
+                explanation: "Kiểu cằm sau (cằm của thai nhi hướng về phía xương cùng của mẹ) là bất tương xứng tuyệt đối và không thể đẻ đường âm đạo nếu thai đủ tháng."
+            },
+            {
+                question: "Chọn câu đúng về yếu tố quyết định để theo dõi đẻ đường âm đạo trong ngôi mặt:",
+                options: ["Ngôi có lọt được hay không", "Ngôi có xuống được hay không", "Ngôi có quay được hay không", "Hướng quay của cằm ra trước", "Hướng quay của cằm ra sau"],
+                answer: "Hướng quay của cằm ra trước",
+                explanation: "Để có thể đẻ đường âm đạo, điều kiện tiên quyết trong ngôi mặt là cằm phải quay ra trước (về phía khớp mu) để đầu có thể cúi lại và sổ."
+            },
+            {
+                question: "Trong sổ ngôi mặt, tầng sinh môn thường bị rách phức tạp là do:",
+                options: ["Đầu ngửa để sổ", "Đầu cúi để sổ", "Chẩm sổ sau cùng", "Đường kính chẩm - trán sổ cuối cùng", "Đường kính thượng chẩm - cằm sổ cuối cùng"],
+                answer: "Đường kính thượng chẩm - cằm sổ cuối cùng",
+                explanation: "Khi sổ, đầu thai nhi phải duỗi tối đa, làm cho tầng sinh môn bị căng giãn bởi đường kính lớn là Thượng chẩm - cằm (11.5cm), gây nguy cơ rách cao."
+            },
+            {
+                question: "Chọn câu trả lời đúng về địa điểm được phép theo dõi chuyển dạ đẻ ngôi mặt:",
+                options: ["Tuyến xã", "Tất cả các tuyến", "Chỉ có tuyến trung ương", "Các tuyến có phẫu thuật", "Chỉ có các tuyến huyện"],
+                answer: "Các tuyến có phẫu thuật",
+                explanation: "Ngôi mặt là một cuộc đẻ khó, có nguy cơ phải can thiệp mổ lấy thai cao. Do đó, cần được theo dõi tại các cơ sở y tế có khả năng phẫu thuật."
+            },
+            {
+                question: "Chọn câu đúng nhất cho chẩn đoán xác định ngôi trán:",
+                options: ["Trong thời kỳ mang thai", "Trong thời kỳ chuyển dạ", "Trong thời kỳ mang thai và chuyển dạ", "Chẩn đoán được qua khám ngoài", "Chỉ chẩn đoán được khi cổ tử cung đã mở sờ được mốc ngôi"],
+                answer: "Chỉ chẩn đoán được khi cổ tử cung đã mở sờ được mốc ngôi",
+                explanation: "Ngôi trán là ngôi trung gian, không ổn định. Chẩn đoán xác định chỉ có thể thực hiện trong chuyển dạ khi cổ tử cung đã mở, sờ được các mốc của ngôi là trán, gốc mũi, gờ trên ổ mắt."
+            },
+            {
+                question: "Trong quá trình tiến triển, ngôi thóp trước có thể:",
+                options: ["Trở thành ngôi chỏm nếu cúi tốt hơn", "Trở thành ngôi chỏm nếu ngửa tốt hơn", "Trở thành ngôi trán nếu cúi tốt hơn", "Ngôi không biến đổi thành ngôi khác"],
+                answer: "Trở thành ngôi chỏm nếu cúi tốt hơn",
+                explanation: "Ngôi thóp trước là một dạng ngôi đầu cúi không tốt. Nếu trong chuyển dạ đầu cúi tốt hơn, nó sẽ trở thành ngôi chỏm thuận lợi. Nếu ngửa thêm, nó có thể trở thành ngôi trán."
+            },
+            {
+                question: "Các ngôi bất thường có thể xử trí tại tuyến nào sau đây, chọn câu đúng nhất:",
+                options: ["Tất cả các tuyến", "Tuyến xã", "Tuyến huyện", "Tuyến có điều kiện phẫu thuật", "Chỉ xử trí ở tuyến tỉnh, trung ương"],
+                answer: "Tuyến có điều kiện phẫu thuật",
+                explanation: "Tất cả các ngôi bất thường (mặt, trán, ngang) đều có nguy cơ cao và cần can thiệp, do đó phải được xử trí tại các tuyến có khả năng phẫu thuật để đảm bảo an toàn cho mẹ và con."
+            },
+            {
+                question: "Khi chuyển dạ, khám trong ngôi ngang có thể nhầm với tất cả các trường hợp sau, NGOẠI TRỪ:",
+                options: ["Ngôi chỏm sa chi", "Ngôi ngược hoàn toàn", "Ngôi ngược không hoàn toàn kiểu bàn chân", "Ngôi trán"],
+                answer: "Ngôi trán",
+                explanation: "Khám trong ngôi ngang có thể sờ thấy vai, tay, lồng ngực nên dễ nhầm với các trường hợp có chi sa như ngôi ngược, ngôi chỏm sa chi. Khó nhầm với ngôi trán vì các mốc sờ được (trán, mắt, gốc mũi) hoàn toàn khác biệt."
+            },
+            {
+                question: "Ngôi trán có thể nhầm với:",
+                options: ["Ngôi mặt", "Ngôi ngược hoàn toàn", "Ngôi ngược không hoàn toàn", "Ngôi chỏm sa chi"],
+                answer: "Ngôi mặt",
+                explanation: "Ngôi trán (sờ thấy trán, gốc mũi, mắt) có thể nhầm với ngôi mặt (sờ thấy mũi, miệng, cằm) hoặc ngôi chỏm (sờ thấy thóp). "
+            },
+            {
+                question: "Ngôi mặt khi thăm khám trong người ta chỉ có thể sờ được phần nào của thai dưới đây:",
+                options: ["Sờ được thóp sau", "Gờ trên hố mắt và nhãn cầu", "Sờ được thóp trước và mũi", "Sờ được mũi và miệng", "Sờ được miệng và cằm"],
+                answer: "Sờ được miệng và cằm",
+                explanation: "Trong ngôi mặt, các mốc quan trọng có thể sờ thấy qua cổ tử cung là miệng, cằm và mũi. Cằm chính là mốc của ngôi."
+            }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('result-container');
+        const submitButton = document.getElementById('submit-button');
+        const submissionArea = document.getElementById('submission-area');
+        const redoButton = document.getElementById('redo-button');
+        const scoreText = document.getElementById('score-text');
+
+        let questions = [];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function loadQuiz() {
+            // Reset state
+            resultContainer.classList.add('hidden');
+            submissionArea.classList.remove('hidden');
+            quizContainer.innerHTML = '';
+            
+            questions = [...quizData];
+            shuffleArray(questions);
+            
+            questions.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'bg-white p-6 rounded-2xl shadow-md border border-slate-200';
+                
+                const questionTitle = `<h3 class="text-lg font-semibold mb-4 text-slate-900">Câu ${index + 1}: ${q.question}</h3>`;
+                
+                const options = q.options.map(option => `
+                    <div class="quiz-option">
+                        <input type="radio" id="q${index}_${option.replace(/\s+/g, '-')}" name="question${index}" value="${option}" class="hidden">
+                        <label for="q${index}_${option.replace(/\s+/g, '-')}" class="block w-full p-4 rounded-lg border-2 border-slate-200 cursor-pointer hover:bg-teal-50 text-slate-700">
+                            ${option}
+                        </label>
+                    </div>
+                `).join('');
+
+                const explanationElement = `<div id="explanation-${index}" class="hidden mt-4 p-4 rounded-md text-sm text-slate-800 explanation"></div>`;
+                
+                questionElement.innerHTML = `
+                    ${questionTitle}
+                    <div class="space-y-3">
+                        ${options}
+                    </div>
+                    ${explanationElement}
+                `;
+                quizContainer.appendChild(questionElement);
+            });
+             window.scrollTo(0, 0);
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            const radioButtons = document.querySelectorAll('input[type="radio"]');
+            
+            radioButtons.forEach(radio => {
+                radio.disabled = true;
+            });
+
+            questions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                const explanationEl = document.getElementById(`explanation-${index}`);
+
+                if (selectedOption) {
+                    const userAnswer = selectedOption.value;
+                    const labels = document.querySelectorAll(`input[name="question${index}"]`);
+                    labels.forEach(labelInput => {
+                         const label = labelInput.nextElementSibling;
+                         if (labelInput.value === q.answer) {
+                            label.parentElement.classList.add('correct-answer');
+                         }
+                         if(labelInput.checked && userAnswer !== q.answer){
+                             label.parentElement.classList.add('incorrect-answer');
+                         }
+                    });
+
+                    if (userAnswer === q.answer) {
+                        score++;
+                    }
+                } else {
+                    // If no answer, still highlight the correct one
+                    const labels = document.querySelectorAll(`input[name="question${index}"]`);
+                    labels.forEach(labelInput => {
+                         if (labelInput.value === q.answer) {
+                            labelInput.nextElementSibling.parentElement.classList.add('correct-answer');
+                         }
+                    });
+                }
+                
+                explanationEl.innerHTML = `<strong>Giải thích:</strong> ${q.explanation}`;
+                explanationEl.classList.remove('hidden');
+            });
+            
+            showResults(score);
+        }
+
+        function showResults(score) {
+            submissionArea.classList.add('hidden');
+            scoreText.textContent = `Bạn đã trả lời đúng ${score} trên ${questions.length} câu`;
+            resultContainer.classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        submitButton.addEventListener('click', submitQuiz);
+        redoButton.addEventListener('click', loadQuiz);
+
+        // Initial load
+        document.addEventListener('DOMContentLoaded', loadQuiz);
+    </script>
+</body>
+</html>
